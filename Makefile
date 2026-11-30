@@ -2,6 +2,7 @@ SHELL := /bin/bash
 
 VERILATOR ?= verilator
 VCS ?= vcs
+VERDI ?= verdi
 BAREMETAL_PLUSARGS ?=
 ISA_PLUSARGS ?=
 ISA_TRACE_DIR ?=
@@ -268,7 +269,7 @@ ACT4_SIM := $(BUILD_DIR)/tb_baremetal_act4/Vtb_baremetal_act4
 .DEFAULT_GOAL := test
 
 .PHONY: all test rtl-check-tools lint unit integration gate4 assertions fpga baremetal software-images \
-	bootloader-images vcs-bootloader \
+	bootloader-images vcs-bootloader vcs-bootloader-gui \
 	freertos freertos-images fpga-freertos-images \
 	benchmark benchmark-images coremark coremark-images \
 	isa isa-images isa-rv32ui-arithmetic isa-rv32ui-control \
@@ -670,6 +671,31 @@ vcs-bootloader: bootloader-images
 	@$(MAKE) --no-print-directory vcs-run \
 		TEST=tb_bootloader \
 		VCS_PLUSARGS="+BOOTLOADER_MEM=$(SOFTWARE_BUILD_DIR)/bootloader.mem +APP_DATA_MEM=$(SOFTWARE_BUILD_DIR)/app_test_data.mem +APP_CODE_MEM=$(SOFTWARE_BUILD_DIR)/app_test_code.mem"
+
+VCS_BOOTLOADER_FSDB      := $(VCS_BUILD_DIR)/tb_bootloader/tb_bootloader.fsdb
+VCS_BOOTLOADER_VERDI_TCL := $(VCS_WAVE_DIR)/tb_bootloader_verdi.tcl
+
+vcs-bootloader-gui: bootloader-images
+	@command -v $(VERDI) >/dev/null 2>&1 || { \
+		echo "error: '$(VERDI)' not found in PATH." >&2; \
+		echo "hint: run 'module load synopsys_verif/2025' first." >&2; \
+		exit 127; }
+	@$(MAKE) -C sw BUILD_DIR=$(SOFTWARE_BUILD_DIR) app-test-images
+	@$(MAKE) --no-print-directory vcs-compile TEST=tb_bootloader
+	@echo "[VCS RUN] tb_bootloader (batch, FSDB)"
+	@cd "$(REPO_ROOT)" && FSDB_FILE="$(VCS_BOOTLOADER_FSDB)" \
+		"$(VCS_BUILD_DIR)/tb_bootloader/simv" -ucli -i "$(VCS_WAVE_DIR)/tb_bootloader.tcl" \
+		-l "$(VCS_BUILD_DIR)/tb_bootloader/transcript.log" \
+		+BOOTLOADER_MEM="$(SOFTWARE_BUILD_DIR)/bootloader.mem" \
+		+APP_DATA_MEM="$(SOFTWARE_BUILD_DIR)/app_test_data.mem" \
+		+APP_CODE_MEM="$(SOFTWARE_BUILD_DIR)/app_test_code.mem" || true
+	@test -f "$(VCS_BOOTLOADER_FSDB)" || { \
+		echo "error: FSDB not generated; check $(VCS_BUILD_DIR)/tb_bootloader/transcript.log" >&2; exit 1; }
+	@test -f "$(VCS_BOOTLOADER_VERDI_TCL)" || { \
+		echo "error: missing $(VCS_BOOTLOADER_VERDI_TCL)" >&2; exit 1; }
+	@echo "[VERDI] $(VCS_BOOTLOADER_FSDB)"
+	@cd "$(REPO_ROOT)" && $(VERDI) -ssf "$(VCS_BOOTLOADER_FSDB)" \
+		-play "$(VCS_BOOTLOADER_VERDI_TCL)" &
 
 vcs-freertos-run: freertos-images
 	@$(MAKE) --no-print-directory vcs-run \

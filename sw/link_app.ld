@@ -4,6 +4,7 @@ ENTRY(_start)
 MEMORY {
   APP_DATA (rw) : ORIGIN = 0x00004000, LENGTH = 16K
   APP_CODE (rx) : ORIGIN = 0x00008000, LENGTH = 24K
+  TOHOST   (rw) : ORIGIN = 0x0000FFFC, LENGTH = 4
 }
 
 PHDRS {
@@ -12,9 +13,6 @@ PHDRS {
 }
 
 SECTIONS {
-  /* Code region: .init at APP_CODE_BASE, .trap at +0x100 (matches the
-     convention used by link.ld and link_boot.ld; crt0.S programs mtvec
-     to the .trap symbol, so the offset must be preserved). */
   .init 0x00008000 : ALIGN(4) {
     KEEP(*(.text.init))
   } > APP_CODE :text
@@ -23,8 +21,6 @@ SECTIONS {
   .trap 0x00008100 : ALIGN(4) {
     KEEP(*(.text.trap))
   } > APP_CODE :text
-  /* Same 0x400-byte window as link.ld, but shifted by APP_CODE_BASE.
-     Fails the build if the trap handler overflows into .text at 0x8400. */
   ASSERT(((ADDR(.trap) - 0x00008000) + SIZEOF(.trap)) <= 0x400,
          "app trap overlaps text")
 
@@ -36,10 +32,6 @@ SECTIONS {
     *(.rodata .rodata.*)
   } > APP_CODE :text
 
-  /* Data region: starts exactly at APP_DATA_BASE so the bootloader can
-     write the received words verbatim. .sdata/.srodata are merged here
-     because crt0 sets gp from __global_pointer$, and both need to be
-     within ±2 KiB of it. */
   .data 0x00004000 : ALIGN(4) {
     __data_start = .;
     *(.data .data.*)
@@ -60,6 +52,14 @@ SECTIONS {
 
   /* Shared with the bootloader: only one of them runs at a time. */
   __stack_top = 0x0000ff00;
+
+  /* Simulation completion mailbox. Must match RV32_SOC_TOHOST_ADDR
+     (0x0000fffc) and the tb_bootloader monitor (mem[16383]). */
+  .tohost 0x0000fffc (NOLOAD) : ALIGN(4)
+  {
+    KEEP(*(.tohost))
+  } > TOHOST :data
+  ASSERT(SIZEOF(.tohost) == 4, "tohost must be exactly one 32-bit word")
 
   /DISCARD/ : {
     *(.comment)

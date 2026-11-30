@@ -229,10 +229,10 @@ TclAutoSource =
 cmd_enter_form = FALSE
 SyncBrowserDir = TRUE
 FindBarVisible = 
+recent_commands_Verdi = tbvSpecifySimCmd,hbInvokeWave,hbTextCopy,hbSelectAll,tbvDebugStop,tbvDebugRunContinue
 ColorThemeModern = bright
 version = Verdi_X-2025.06-SP2-2
-recent_commands_Verdi = hbInvokeWave,tbvDebugRunContinue,hbTextCopy,hbSelectAll
-recent_commands_nWave = zoomIn,zoomOut,editCut,openFile,getSignal,wvAutoTrace,zoomAll,getSignal
+recent_commands_nWave = zoomOut,zoomIn,jumpToCursor,editCut,windowTimeUnit,windowTimeUnit_2,rightFullPage,leftFullPage,previousEvent,nextEvent
 prevColorThemeModern = bright
 SignalCaseInSensitive = FALSE
 [GlobalProp]
@@ -284,12 +284,12 @@ CellNameToCase =
 PinNameToCase = 
 [InteractiveDebug]
 tbvLocalWatchArrayLimit = 50
-Watch_0 = 150 80 84 0 
-Watch_1 = 150 80 80 324 
-Watch_2 = 150 80 80 200 
-Watch_3 = 150 80 80 200 
-Watch_4 = 150 80 80 200 
-Watch_5 = 150 80 80 200 
+Watch_0 = 150 80 84 0
+Watch_1 = 150 80 80 324
+Watch_2 = 150 80 80 200
+Watch_3 = 150 80 80 200
+Watch_4 = 150 80 80 200
+Watch_5 = 150 80 80 200
 [Language]
 EditWindow_Font = COURIER12
 Background = ID_WHITE
@@ -391,9 +391,12 @@ saveWaveformStat = TRUE
 savePropStat = FALSE
 savePropDtl = TRUE
 [QtDialog]
-qWaveSignalDialog = 560,258,800,479
 openFileDlg = 659,293,602,483
-QwWarnMsgDlg = 650,523,600,250
+qWaveSignalDialog = 560,295,800,479
+QwWarnMsgDlg = 650,560,600,250
+unknownSave_SaveSignal(s)NotFound = 664,365,590,340
+unknownSave = 751,420,461,245
+SetWindowTimeUnitDialog = 743,456,433,83
 QwUserAskDlg = 798,508,324,128
 [Safety]
 RegisterObject = ID_RED4
@@ -471,18 +474,18 @@ iscCmdSep = FALSE
 ScsDebugAll = FALSE
 NoAppendOption = FALSE
 invokeSimPath = work
+uvmAware = TRUE
+smartlog = TRUE
 simType = vcssv
 bSVTBMode = TRUE
 SimMode = TRUE
 interactiveDebugging = TRUE
 KeepBreakPoints = FALSE
-vcs_svPath = /tmp/rv32im-core-vcs-1060/tb_baremetal/simv
-uvmAware = TRUE
-smartlog = TRUE
-vcs_svOption = -i /home/ciexpert/saulo.teipel/riscv-rv32im-core-main/sim/vcs/waves/tb_baremetal.tcl +test=boot_test +mem=/tmp/rv32im-core-software-1060/boot_test.mem  -sml=verdi
+vcs_svPath = /tmp/rv32im-core-vcs-1060/tb_bootloader/simv
+vcs_svOption = -ucli +BOOTLOADER_MEM=/tmp/rv32im-core-software-1060/bootloader.mem +APP_DATA_MEM=/tmp/rv32im-core-software-1060/app_test_data.mem +APP_CODE_MEM=/tmp/rv32im-core-software-1060/app_test_code.mem
 [SimulationPlus2]
-eventDumpUnfinish = FALSE
 dumpPowerRoot = FALSE
+eventDumpUnfinish = FALSE
 [Source]
 wordWrapOn = TRUE
 viewReuse = TRUE
@@ -508,14 +511,14 @@ annotateFSMLimitNum = -1
 restoredItemsLimitNum = 100000
 [SourceVHDL]
 vhSimType = ModelSim
-ohSimType = VerilogXL
+ohSimType = VCS
 [TclShell]
 nLineSize = 1024
 [Test]
 verbose_progress = FALSE
 [TestBenchBrowser]
--showUVMDynamicHierTreeWin = FALSE
 DataViewTooltip = TRUE
+-showUVMDynamicHierTreeWin = FALSE
 [Text]
 hdlTypeName = blue4
 hdlLibrary = blue4
@@ -681,8 +684,8 @@ Button3 = "Next ? Time" "#${Arg:Next Time} $stop;.\n"
 Button2 = "Next 1000 Time" "#1000 $stop;.\n"
 Button1 = "Dump All Signals" "$fsdbDumpvars;\n"
 [VIA]
-viaLogViewerDefaultRuleOneSearchForm = "share/VIA/Apps/PredefinedRules/Misc/Onesearch_rule.rc"
 viaLogViewerDefaultRuleInterForm = "share/VIA/Apps/PredefinedRules/UVM_OVM_i_rule.rc"
+viaLogViewerDefaultRuleOneSearchForm = "share/VIA/Apps/PredefinedRules/Misc/Onesearch_rule.rc"
 [VIA.interactiveDebug.preference]
 DefaultDisplayTimeUnit = "1.000000ns"
 DefaultLogTimeUnit = "1.000000ns"
@@ -691,52 +694,52 @@ DefaultLogTimeUnit = "1.000000ns"
 parRuleSets = "/home/tools/synopsys/verdi/X-2025.06-SP2-2/share/VIA/Apps/PredefinedParRules/par_rule_OVM.rc /home/tools/synopsys/verdi/X-2025.06-SP2-2/share/VIA/Apps/PredefinedParRules/par_rule_UVM.rc /home/tools/synopsys/verdi/X-2025.06-SP2-2/share/VIA/Apps/PredefinedP\
 arRules/par_rule_LP.rc /home/tools/synopsys/verdi/X-2025.06-SP2-2/share/VIA/Apps/PredefinedParRules/par_rule_VCS.rc "
 [VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column0]
-name = "Reporter"
-width = 60
-visualIndex = 3
-isHidden = FALSE
-isUserChangeColumnVisible = FALSE
-isColFilterColorCoding = FALSE
-[VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column1]
-name = "Severity"
-width = 60
-visualIndex = 2
-isHidden = FALSE
-isUserChangeColumnVisible = FALSE
-isColFilterColorCoding = FALSE
-[VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column2]
 name = "Block's First Line"
 width = 120
 visualIndex = 1
 isHidden = TRUE
 isUserChangeColumnVisible = FALSE
 isColFilterColorCoding = FALSE
-[VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column3]
-name = "Time"
+[VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column1]
+name = "Reporter"
 width = 60
-visualIndex = 0
+visualIndex = 3
 isHidden = FALSE
+isUserChangeColumnVisible = FALSE
+isColFilterColorCoding = FALSE
+[VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column2]
+name = "Severity"
+width = 60
+visualIndex = 2
+isHidden = FALSE
+isUserChangeColumnVisible = FALSE
+isColFilterColorCoding = FALSE
+[VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column3]
+name = "Type"
+width = 60
+visualIndex = 5
+isHidden = TRUE
 isUserChangeColumnVisible = FALSE
 isColFilterColorCoding = FALSE
 [VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column4]
-name = "Message"
-width = 2000
-visualIndex = 6
-isHidden = FALSE
-isUserChangeColumnVisible = FALSE
-isColFilterColorCoding = FALSE
-[VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column5]
 name = "Code"
 width = 60
 visualIndex = 4
 isHidden = TRUE
 isUserChangeColumnVisible = FALSE
 isColFilterColorCoding = FALSE
-[VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column6]
-name = "Type"
+[VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column5]
+name = "Time"
 width = 60
-visualIndex = 5
-isHidden = TRUE
+visualIndex = 0
+isHidden = FALSE
+isUserChangeColumnVisible = FALSE
+isColFilterColorCoding = FALSE
+[VIA.interactiveDebug.preference.vgifColumnSettingRC.setting0.column6]
+name = "Message"
+width = 2000
+visualIndex = 6
+isHidden = FALSE
 isUserChangeColumnVisible = FALSE
 isColFilterColorCoding = FALSE
 [VIA.oneSearch.preference]
@@ -747,23 +750,23 @@ isOneSearchVisible = TRUE
 [VIA.oneSearch.preference.vgifColumnSettingRC.setting0]
 parRuleSets = ""
 [VIA.oneSearch.preference.vgifColumnSettingRC.setting0.column0]
-name = "Severity"
-width = 60
-visualIndex = 2
+name = "Message"
+width = 2000
+visualIndex = 5
 isHidden = FALSE
 isUserChangeColumnVisible = FALSE
 isColFilterColorCoding = FALSE
 [VIA.oneSearch.preference.vgifColumnSettingRC.setting0.column1]
-name = "Block's First Line"
-width = 120
-visualIndex = 1
+name = "Code"
+width = 60
+visualIndex = 3
 isHidden = TRUE
 isUserChangeColumnVisible = FALSE
 isColFilterColorCoding = FALSE
 [VIA.oneSearch.preference.vgifColumnSettingRC.setting0.column2]
-name = "Code"
+name = "Type"
 width = 60
-visualIndex = 3
+visualIndex = 4
 isHidden = TRUE
 isUserChangeColumnVisible = FALSE
 isColFilterColorCoding = FALSE
@@ -775,16 +778,16 @@ isHidden = FALSE
 isUserChangeColumnVisible = FALSE
 isColFilterColorCoding = FALSE
 [VIA.oneSearch.preference.vgifColumnSettingRC.setting0.column4]
-name = "Message"
-width = 2000
-visualIndex = 5
+name = "Severity"
+width = 60
+visualIndex = 2
 isHidden = FALSE
 isUserChangeColumnVisible = FALSE
 isColFilterColorCoding = FALSE
 [VIA.oneSearch.preference.vgifColumnSettingRC.setting0.column5]
-name = "Type"
-width = 60
-visualIndex = 4
+name = "Block's First Line"
+width = 120
+visualIndex = 1
 isHidden = TRUE
 isUserChangeColumnVisible = FALSE
 isColFilterColorCoding = FALSE
@@ -868,7 +871,7 @@ scope_to_save_with_macro
 open_file_dir
 open_rc_file_dir
 getSignalForm = 560 258 800 479 165 387 395 88
-viewPort = 0 11 1274 421 152 65
+viewPort = 0 11 1274 397 152 65
 legendBackground = -c ID_BLACK
 valueBackground = -c ID_BLACK
 curveBackground = -c ID_BLACK
@@ -1034,7 +1037,8 @@ printBasic = 1 0 0 TRUE FALSE
 printDest = -printer {}
 printSignature = {%f %h %t} {}
 curveWindow_Drag&Drop_Mode = TRUE
-RecentFile1 = "\"/home/ciexpert/saulo.teipel/riscv-rv32im-core-main/inter.fsdb\""
+RecentFile1 = "\"/tmp/rv32im-core-vcs-1060/tb_bootloader/tb_bootloader.fsdb\""
+RecentFile2 = "\"/home/ciexpert/saulo.teipel/riscv-rv32im-core-main/inter.fsdb\""
 open_file_time_range = FALSE
 legend_window_font = -f COURIER12 -c ID_CYAN5
 value_window_font = -f COURIER12 -c ID_CYAN5
@@ -1417,9 +1421,9 @@ AddImportArgument = FALSE
 LineBreakWithScope = TRUE
 StopAfterCompileOption = -s
 [wave.0]
-viewPort = 0 11 1274 421 152 65
+viewPort = 0 11 1274 397 152 65
 [wave.1]
-viewPort = 127 219 960 332 100 65
+viewPort = 0 11 1274 397 152 65
 [wave.2]
 viewPort = 38 314 686 205 100 65
 [wave.3]

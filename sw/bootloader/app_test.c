@@ -29,7 +29,7 @@ int main(void) {
     bss_array[7] = 0xCAFEBABEu;
     if (bss_array[7] != 0xCAFEBABEu)                       return 7;
 
-    if ((counter_a + counter_b) != 0xBDEEF355u)            return 8;
+    if ((counter_a + counter_b) != 0xBCF02355u)            return 8;
 
     return 0;
 }

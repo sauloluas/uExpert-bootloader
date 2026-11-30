@@ -2,11 +2,11 @@ Magic 271485
 Revision Verdi_X-2025.06-SP2-2
 
 ; Window Layout <x> <y> <width> <height> <signalwidth> <valuewidth>
-viewPort 0 11 1274 421 152 65
+viewPort 0 11 1274 397 152 65
 
 ; File list:
 ; openDirFile [-d delimiter] [-s time_offset] [-rf auto_bus_rule_file] path_name file_name
-openDirFile -d / "" "/home/ciexpert/saulo.teipel/riscv-rv32im-core-main/inter.fsdb"
+openDirFile -d / "" "/tmp/rv32im-core-vcs-1060/tb_bootloader/tb_bootloader.fsdb"
 
 ; file time scale:
 ; fileTimeScale ### s|ms|us|ns|ps
@@ -16,8 +16,8 @@ signalSpacing 5
 
 ; windowTimeUnit is used for zoom, cursor & marker
 ; waveform viewport range
-zoom 1230004.305159 1350951.855659
-cursor 425000.000000
+zoom 59851564153.240143 59851763612.258240
+cursor 59895355000.000000
 marker 0.000000
 
 ; user define markers
@@ -46,10 +46,10 @@ curSTATUS ByChange
 
 
 addGroup "G1"
-activeDirFile "" "/home/ciexpert/saulo.teipel/riscv-rv32im-core-main/inter.fsdb"
-addSignal -h 16 /tb_baremetal/trace_rd_we
-addSignal -h 16 -UNSIGNED -HEX -holdScope trace_rd_data[31:0]
-addSignal -h 16 /tb_baremetal/dut/trace_taken_o
+activeDirFile "" "/tmp/rv32im-core-vcs-1060/tb_bootloader/tb_bootloader.fsdb"
+addSignal -h 16 -UNSIGNED -HEX /tb_bootloader/tb_trace_pc[31:0]
+addSignal -h 16 -holdScope tb_trace_trap
+addSignal -h 16 -holdScope app_seen
 addGroup "G2"
 
 ; getSignalForm Scope Hierarchy Status
